@@ -190,6 +190,24 @@ A limiting case shows why:
 if the shared surface system started sounding like proof publication, then proof would lose its boundary.
 if it started sounding like verification, then VERIFRAX-verify would lose its boundary.
 
+## The system kit
+
+`system/` is the one world every VERIFRAX host stands in, and the form every host instrument takes.
+
+It holds:
+
+- the world: the scene, the gate, the layout, the proof library and the signed snapshot, byte for byte the files `www.verifrax.net` serves, pinned to one commit of `VERIFRAX-WWW` in `system/VENDORED.json`
+- the shell: `system/system.css` and `system/system.js`, which fix that world to the window with no frame, float the host page in it, mark where the host stands, and name the other hosts and the paid layer from the signed snapshot
+- the parts an instrument is built from: buttons, fields, facts, rows, a verdict, a register and a catalogue whose records link across hosts by id
+- the skeleton every instrument uses: `system/instrument.html`
+- `system/MANIFEST.json`, the SHA-256 of every file above, so that a host and anyone else can tell the kit on a host is this kit
+
+The kit is form. A host's function is not in it. A host says what it does in its own repository, in `assets/instrument/host.js`, over byte copies of its own records listed in `assets/instrument/RECORDS.json`.
+
+A host consumes the kit as a vendored snapshot, like the rest of the surface: `scripts/sync-surface.sh` copies `system/` to `assets/system/`, `surface.host.json` names the instrument, and the projector places it after the identity, role and boundary statements. Nothing is fetched from this repository at runtime.
+
+`scripts/check-system.mjs` holds a host to all of that, in files and in a real browser. A host adds what only it can know, its own function, in `scripts/check-host.mjs`.
+
 ## Not this
 
 VERIFRAX-SURFACE is not authored protocol source.

@@ -98,3 +98,13 @@ A host is in drift if any of the following occur:
 Surface-system updates should be versioned and projected deliberately.
 
 No host should silently change appearance or structure through hidden dependency updates.
+
+## The system kit
+
+A host that carries an instrument consumes `system/` under the same rules as the rest of the surface:
+
+- vendored snapshot only: `system/` is copied to the host's `assets/system/` by the host's `scripts/sync-surface.sh`
+- byte-identical: a host never edits a kit file; `assets/system/MANIFEST.json` and `scripts/system_manifest.py --check` say whether it has
+- form here, function there: the host's own module is `assets/instrument/host.js`; it imports the kit and nothing from another origin
+- own records only: what the instrument reads are byte copies of files of the host's repository, listed in `assets/instrument/RECORDS.json`
+- one policy: the page's Content-Security-Policy is the kit's, and names another origin only where the host's function is to reach other hosts
