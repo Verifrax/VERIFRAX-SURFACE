@@ -208,6 +208,23 @@ A host consumes the kit as a vendored snapshot, like the rest of the surface: `s
 
 `scripts/check-system.mjs` holds a host to all of that, in files and in a real browser. A host adds what only it can know, its own function, in `scripts/check-host.mjs`.
 
+### What a reader gets, said first
+
+A host may state an entry in `surface.host.json`: a headline, a promise, and the readers it is for.
+
+- When it does, those words open the page. The host's title and its statement of what it is and is not move below the instrument, into a part of their own. No word is dropped.
+- Where the words stand is form and is decided here, by the projector. The words are content and stay owned by the host repository.
+- A host without an entry projects exactly as before.
+
+### One offer, on every host
+
+`system/offer.json` is a byte copy of `next/offer.json` of `VERIFRAX-WWW`, pinned with the world in `system/VENDORED.json`.
+
+- It is commercial wording by the owner of VERIFRAX. It is not part of the signed projection and decides nothing about what the system holds to be true.
+- It adds a plain sentence for each paid layer, how to start (free, a pilot, a contract) and what paying does not buy. What a layer is called, which question it answers and where the intake is still come from the signed snapshot.
+- It names no amount of money. A price is given in a written proposal. The projector, the kit's check and the root's checks all refuse an offer or an entry that names one.
+- After an instrument has produced a result the visitor asked for, the kit names the paid first step once, under that result. This is decided from what is on the page. Nothing about a visit is stored on the device or sent anywhere. The link to the intake carries the host and the layer after the `#`, which no server receives.
+
 ## Not this
 
 VERIFRAX-SURFACE is not authored protocol source.
